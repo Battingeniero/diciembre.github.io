@@ -441,6 +441,40 @@
   @media (max-width:600px){.lA .lin{flex-direction:row;align-items:center}.lA .limg{flex:0 0 40%;height:auto;width:auto;aspect-ratio:3/4}.lA .ltxt{font-size:calc(var(--lw)*.031);line-height:1.25}.lA .ltxt p{margin:0 0 .5em}}
   .lbox{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.9);transition:opacity .4s;cursor:zoom-out}
   .lbox img{max-width:94vw;max-height:90vh;object-fit:contain;border:3px solid #e9c87a;border-radius:3px;box-shadow:0 0 40px rgba(0,0,0,.8)}
+
+  /* ===== v4: posiciones variadas ===== */
+  .lM .lpics{position:relative}
+  .lM.rev .lin{flex-direction:row-reverse}
+  .lpi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0}
+  .lpi video.ok{opacity:1}
+  .lM .lpi{box-shadow:0 0 0 3px #f7ecd0,0 0 0 4px #b8860b,0 4px 10px rgba(0,0,0,.25)}
+  /* flanco: foto | texto | foto */
+  .lM.lf .lin{display:grid;grid-template-columns:27% minmax(0,1fr) 27%;grid-template-rows:minmax(0,1fr);gap:calc(var(--lw)*.03);align-items:center}
+  .lM.lf .lpics{display:contents}
+  .lM.lf .lp:nth-child(1){grid-column:1;grid-row:1;transform:rotate(-2.5deg)}
+  .lM.lf .lp:nth-child(2){grid-column:3;grid-row:1;transform:rotate(2.5deg)}
+  .lM.lf .lmt{grid-column:2;grid-row:1;align-self:stretch}
+  /* escalonado y apiladas con inclinación */
+  .lM.ls .lpics,.lM.ld .lpics{display:block;flex:0 0 var(--pw,50%);padding:0}
+  .lM.ls .lp,.lM.ld .lp{position:absolute;flex:none}
+  .lM.ls .lp{width:48%}
+  .lM.ls .lp:nth-child(1){top:3%;left:2%}
+  .lM.ls .lp:nth-child(2){bottom:3%;right:2%}
+  .lM.ld .lp{width:58%}
+  .lM.ld .lp:nth-child(1){top:4%;left:2%;transform:rotate(-4deg);z-index:1}
+  .lM.ld .lp:nth-child(2){bottom:4%;right:2%;transform:rotate(3.5deg);z-index:2}
+  .lM.ld .lpi{box-shadow:0 0 0 4px #f7ecd0,0 0 0 5px #b8860b,0 6px 14px rgba(0,0,0,.4)}
+  /* fila inferior */
+  .lM.lb .lin{flex-direction:column}
+  .lM.lb .lmt{order:-1;flex:0 0 auto;padding-bottom:calc(var(--lw)*.015)}
+  .lM.lb .lpics{flex:1;min-height:0;width:100%;gap:calc(var(--lw)*.09)}
+  .lM.lb .lp{flex:0 0 31%}
+  .lM.lb .lp:nth-child(1){transform:rotate(-3deg)}
+  .lM.lb .lp:nth-child(2){transform:rotate(3deg) translateY(6px)}
+  .lM.l3 .lp:nth-child(1){transform:rotate(-3deg)}
+  .lM.l3 .lp:nth-child(2){transform:translateY(7px)}
+  .lM.l3 .lp:nth-child(3){transform:rotate(3deg)}
+  .lM.lone .lp{transform:rotate(-3deg)}
 </style>
 </head>
 <body>
@@ -1033,9 +1067,15 @@ const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto',
 
 /* fotos: foto1.jpg ... foto12.jpg (también acepta jpeg, png, webp) */
 const EXT=['jpg','jpeg','png','webp'];
-const EXT2=['jpeg','jpg','JPEG','JPG','png','PNG','webp'];
-function findPhotoByName(name,cb){const c=[];[name,'foto'+name].forEach(n=>EXT2.forEach(e=>c.push(`${n}.${e}`)));let k=0;(function nx(){if(k>=c.length)return;const t=new Image(),s=c[k++];t.onload=()=>cb(s);t.onerror=nx;t.src=s;})();}
-function findPhoto(i,cb){findPhotoByName(String(i+1),cb);}
+const EXT2=['jpeg','jpg','png','JPEG','JPG'];
+const DIRS=['imagenes/','','Imagenes/','imágenes/','images/'];
+let IMGDIR=null;
+function findPhotoByName(name,cb,alts){
+  const names=[name].concat(alts||[]),dirs=IMGDIR===null?DIRS:[IMGDIR].concat(DIRS.filter(d=>d!==IMGDIR)),c=[];
+  names.forEach(n=>dirs.forEach(d=>EXT2.forEach(e=>c.push([d,`${d}${n}.${e}`]))));
+  let k=0;(function nx(){if(k>=c.length)return;const [d,u]=c[k++],t=new Image();t.onload=()=>{IMGDIR=d;cb(u);};t.onerror=nx;t.src=u;})();
+}
+function findPhoto(i,cb){const n=String(i+1);findPhotoByName(n,cb,[n+'.1',n+'.2']);}
 
 /* ---------- mini museo de memorias ---------- */
 (function(){
@@ -1173,22 +1213,24 @@ const LET={
     <p>Sé que estamos a dos mesitos de cumplir nuestro primer aniversario. Pero créeme que todo comenzó gracias a este día hace un año, el día en que tus ojos tocaron mi alma.</p>
     <div class="lsig">Te amo para siempre ❤️</div></div></div></div>`,
   dic:()=>`<div class="lcard lM lD pal0"><div class="lin"><div class="lmt" style="--k:.05"><div class="lmi"><div class="orn">✦</div>¿Quién diría que todo iba a comenzar con una entrevista Day Day?</div></div>${VID('1.0')}</div></div>`,
-  ene:()=>MCARD('pal0',PIC('1')+PIC('1.1'),'<div class="orn">✦</div>Éramos solo dos extraños que estuvieron destinados a conocerse.',.05),
-  feb:()=>MCARD('pal1',PIC('2')+PIC('2.2'),'El día en que pude hacerlo oficial y te convertiste en mi novia. <span class="pp">Me preguntaste: ¿no crees que estamos yendo muy rápido?</span> Y yo te respondí: hay gente que lo intenta tanto y no lo logra, y otras personas que conectan con una mirada. Eso me pasó a mí.',.031,'--pw:50%'),
-  mar:()=>MCARD('pal2',PIC('3')+PIC('3.1'),'<div class="orn">✦</div>Y nuestra historia comenzó, y pues empezaron las aventuras y las risas.',.046),
-  abr:()=>`<div class="lflip"><div class="lfi"><div class="lface">${MCARD('pal3',PIC('4.1','','El último día juntos')+PIC('4','El último día juntos'),'Ahí comenzó lo más duro para mí, porque tuve que alejarme de ti por unos meses, y no sabía qué podía pasar… Y no, no me refiero a la cirugía, me refiero a nosotros.',.036,'--pw:52%')}</div><div class="lface lback">${MCARD('pal3',PIC('4.2')+PIC('4.3'),'Pero aun así, mi amor, decidiste quedarte, y me acompañaste en esos días en los que ya no quería saber nada del mundo, porque pude descansar en ti.',.038,'--pw:52%')}</div></div></div><div class="lhint2">Toca la carta para voltearla</div>`,
-  may:()=>MCARD('pal0',PIC('5')+PIC('5.1'),'Después de mucho, pude volver a verte y fue como la primera vez, el volver a mirar tus hermosos ojos, y el volver a sentir un abrazo tuyo…',.04),
-  jun:()=>MCARD('pal1',PIC('6')+PIC('6.1'),'Y ahí estuviste a mi lado, cuando aún estaba un poco débil y cuando ya por fin empecé a volver a ser fuerte, nunca perdiste esas ganas de estar conmigo y fue lo más lindo que alguien haya podido hacer por mí…',.033,'--pw:50%'),
-  jul:()=>MCARD('pal2',PIC('7','','Y como siempre mi guapa muriéndose por un besito mío')+PIC('7.1','Y como siempre mi guapa muriéndose por un besito mío'),'Ya por fin pudimos tener nuestras aventuras otra vez, y pues sí, ese día en el cerro, inolvidable…',.04,'--pw:58%'),
+  ene:()=>MCARD('pal0',PIC('1')+PICV('1.1'),'<div class="orn">✦</div>Éramos solo dos extraños que estuvieron destinados a conocerse.',.046,'','lf'),
+  feb:()=>MCARD('pal1',PIC('2')+PIC('2.2'),'El día en que pude hacerlo oficial y te convertiste en mi novia. <span class="pp">Me preguntaste: ¿no crees que estamos yendo muy rápido?</span> Y yo te respondí: hay gente que lo intenta tanto y no lo logra, y otras personas que conectan con una mirada. Eso me pasó a mí.',.031,'--pw:46%','ls rev'),
+  mar:()=>MCARD('pal2',PIC('3')+PIC('3.1'),'<div class="orn">✦</div>Y nuestra historia comenzó, y pues empezaron las aventuras y las risas.',.046,'--pw:50%','ld'),
+  abr:()=>`<div class="lflip"><div class="lfi"><div class="lface">${MCARD('pal3',PIC('4.1','','El último día juntos')+PIC('4','El último día juntos'),'Ahí comenzó lo más duro para mí, porque tuve que alejarme de ti por unos meses, y no sabía qué podía pasar… Y no, no me refiero a la cirugía, me refiero a nosotros.',.035,'','lf')}</div><div class="lface lback">${MCARD('pal3',PIC('4.2')+PIC('4.3'),'Pero aun así, mi amor, decidiste quedarte, y me acompañaste en esos días en los que ya no quería saber nada del mundo, porque pude descansar en ti.',.038,'--pw:48%','ls')}</div></div></div><div class="lhint2">Toca la carta para voltearla</div>`,
+  may:()=>MCARD('pal0',PIC('5')+PIC('5.1'),'Después de mucho, pude volver a verte y fue como la primera vez, el volver a mirar tus hermosos ojos, y el volver a sentir un abrazo tuyo…',.04,'','lb'),
+  jun:()=>MCARD('pal1',PIC('6')+PIC('6.1'),'Y ahí estuviste a mi lado, cuando aún estaba un poco débil y cuando ya por fin empecé a volver a ser fuerte, nunca perdiste esas ganas de estar conmigo y fue lo más lindo que alguien haya podido hacer por mí…',.033,'--pw:46%','ld rev'),
+  jul:()=>MCARD('pal2',PIC('7','','Y como siempre mi guapa muriéndose por un besito mío')+PIC('7.1','Y como siempre mi guapa muriéndose por un besito mío'),'Ya por fin pudimos tener nuestras aventuras otra vez, y pues sí, ese día en el cerro, inolvidable…',.04,'','lf'),
   ago:()=>MCARD('pal3',PIC('8')+PIC('8.1')+PIC('8.2'),'Cada día que pasaba yo no paraba de enamorarme más de ti y cada día más, más conectábamos y más aventuras teníamos.',.04,'','l3'),
-  sep:()=>MCARD('pal0',PIC('9')+PIC('9.1'),'Mi primer cumpleaños a su lado, y no deseaba nada más que poder pasar todos mis cumpleaños a su lado, mi amor…',.043),
-  oct:()=>MCARD('pal1',PIC('10')+PIC('10.1'),'Ahora ya no éramos extraños, éramos dos niños que se aman muchísimo, y que siempre están ahí el uno para el otro.',.042),
-  nov:()=>MCARD('pal2',PIC('11')+PIC('11.1'),'El tiempo vuela y vuela, pero no lo siento, porque ahora te tengo a ti, una hermosa mujer que hace que cada segundo valga la pena por completo.',.036,'--pw:50%'),
-  dic26:()=>MCARD('pal3',PIC('12'),'Y hoy es primero de diciembre, en serio que voló el tiempo…. Y pues sí, solo tenemos esa foto, porque todavía nos quedan tantas cosas por vivir, el 2027, el 2028, y espero que toda la vida….',.038,'--pw:40%')
+  sep:()=>MCARD('pal0',PIC('9')+PIC('9.1'),'Mi primer cumpleaños a su lado, y no deseaba nada más que poder pasar todos mis cumpleaños a su lado, mi amor…',.043,'--pw:48%','ls'),
+  oct:()=>MCARD('pal1',PIC('10')+PIC('10.1'),'Ahora ya no éramos extraños, éramos dos niños que se aman muchísimo, y que siempre están ahí el uno para el otro.',.042,'','lf'),
+  nov:()=>MCARD('pal2',PIC('11')+PIC('11.1'),'El tiempo vuela y vuela, pero no lo siento, porque ahora te tengo a ti, una hermosa mujer que hace que cada segundo valga la pena por completo.',.036,'--pw:48%','ld rev'),
+  dic26:()=>MCARD('pal3',PIC('12'),'Y hoy es primero de diciembre, en serio que voló el tiempo…. Y pues sí, solo tenemos esa foto, porque todavía nos quedan tantas cosas por vivir, el 2027, el 2028, y espero que toda la vida….',.038,'--pw:40%','lone')
 };
 const LETK={0:'ene',1:'feb',2:'mar',3:'abr',4:'may',5:'jun',6:'jul',7:'ago',8:'sep',9:'oct',10:'nov',11:'dic26',12:'dic'};
 const PIC=(n,cap,sp)=>`<div class="lp"><div class="lpi"><span>Imagen ${n}</span><img data-n="${n}" alt="" style="display:none"></div>${cap?`<small>${cap}</small>`:(sp?`<small style="visibility:hidden">${sp}</small>`:'')}</div>`;
-const VID=n=>`<div class="lvid"><span>Tu video aquí</span><video controls playsinline preload="metadata"><source src="${n}.mp4#t=0.1" type="video/mp4"><source src="${n}.webm" type="video/webm"><source src="${n}.mov" type="video/quicktime"></video></div>`;
+const VSRC=n=>DIRS.map(d=>`<source src="${d}${n}.mp4#t=0.1" type="video/mp4">`).join('')+DIRS.map(d=>`<source src="${d}${n}.webm" type="video/webm">`).join('');
+const VID=n=>`<div class="lvid"><span>Tu video aquí</span><video controls playsinline preload="metadata">${VSRC(n)}</video></div>`;
+const PICV=n=>`<div class="lp"><div class="lpi"><span>Video ${n}</span><img data-n="${n}" alt="" style="display:none"><video controls playsinline preload="metadata">${VSRC(n)}</video></div></div>`;
 const MCARD=(pal,pics,txt,k,sty,cls)=>`<div class="lcard lM ${cls||''} ${pal}"><div class="lin"><div class="lpics" style="${sty||''}">${pics}</div><div class="lmt" style="--k:${k}"><div class="lmi">${txt}</div></div></div></div>`;
 function findByName(name,cb){let k=0;(function nx(){if(k>=EXT.length)return;const im=new Image(),s=`${name}.${EXT[k++]}`;im.onload=()=>cb(s);im.onerror=nx;im.src=s;})();}
 function openLetter(t){
@@ -1201,7 +1243,7 @@ addEventListener('resize',()=>{if($('letter').style.display!=='none')fitLetter()
 function setupLetter(){
   const w=$('lwrap');
   w.querySelectorAll('img[data-n]').forEach(im=>findPhotoByName(im.dataset.n,src=>{im.src=src;im.style.display='block';}));
-  w.querySelectorAll('.lvid video').forEach(v=>{
+  w.querySelectorAll('video').forEach(v=>{
     v.addEventListener('loadeddata',()=>{v.classList.add('ok');const sp=v.parentNode.querySelector('span');if(sp)sp.style.display='none';});
     v.addEventListener('play',()=>fadeTo(song2,.05,700));
     ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(!song2.paused)fadeTo(song2,VOL.get(song2),1200);}));
