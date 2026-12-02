@@ -368,26 +368,26 @@
   /* ===== cartas horizontales ===== */
   .letter{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;overflow:hidden;
     background:radial-gradient(ellipse at 50% 40%,rgba(30,20,60,.82),rgba(4,7,28,.96));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:opacity .7s}
-  .lcard{--lw:min(96vw,640px,calc(66vh*1.333));width:var(--lw);aspect-ratio:4/3;padding:calc(var(--lw)*.07);display:flex;border-radius:3px;
+  .lcard{--lw:min(98vw,780px,calc(76vh*1.333));width:var(--lw);aspect-ratio:4/3;padding:calc(var(--lw)*.06);display:flex;border-radius:3px;
     background:var(--vcw) center/100% 100% no-repeat,repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),var(--vb);
     border:calc(var(--lw)*.012) solid var(--ve);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 24px 60px rgba(0,0,0,.65),0 0 40px rgba(255,220,140,.18)}
   .lin{position:relative;flex:1;overflow:hidden;border:1px solid var(--vg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),inset 0 0 22px rgba(0,0,0,.35)}
   .lsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .ltext{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
   .ldna .lin{background:radial-gradient(circle at 50% 30%,rgba(190,140,255,.45),transparent 60%),linear-gradient(160deg,#7a3fc4,#4b1d8f 55%,#2a0a5c)}
-  .ldna .ltext{left:19.5%;right:19.5%;top:8%;bottom:8%;color:#f6eaff}
-  .ldna .lh{font-family:'Great Vibes',cursive;font-size:calc(var(--lw)*.062);line-height:1.05;color:#fff;text-shadow:0 0 10px rgba(220,170,255,.7)}
+  .ldna .ltext{left:17%;right:17%;top:5%;bottom:7%;color:#f6eaff}
+  .ldna .lh{font-family:'Great Vibes',cursive;font-size:calc(var(--lw)*.056);line-height:1.02;color:#fff;text-shadow:0 0 10px rgba(220,170,255,.7)}
   .ldna .lh b{font-weight:400;color:#ffe9a0}
   .lline{width:40%;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent);margin:calc(var(--lw)*.02) 0;opacity:.7}
-  .ltext p{font-style:italic;font-weight:600;font-size:calc(var(--lw)*.038);line-height:1.22;margin:0 0 .3em}
+  .ltext p{font-style:italic;font-weight:600;font-size:calc(var(--lw)*.032);line-height:1.2;margin:0 0 .25em}
   .ldna .ltext p.gold{color:#ffe9a0}
   .lhope .lin{background:radial-gradient(circle at 50% 112%,#fff6c8 0,#ffe27a 16%,rgba(255,210,120,0) 52%),linear-gradient(180deg,#fff7d6 0%,#ffe3b3 48%,#d4f0b8 100%)}
   .lhope .lin::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 270deg at 50% 112%,rgba(255,225,130,.3) 0 5deg,transparent 5deg 12deg);pointer-events:none}
   .lhope .lin::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .2 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
   .lhope .ltext{left:9%;right:9%;top:10%;bottom:10%;color:#4a2e12;z-index:1}
-  .lhope .lt1{font-style:italic;font-weight:700;font-size:calc(var(--lw)*.05);line-height:1.15}
-  .lhope .lbig{font-family:'Great Vibes',cursive;font-size:calc(var(--lw)*.09);line-height:1.1;color:#9a4a12;margin:.1em 0 .25em}
+  .lhope .lt1{font-style:italic;font-weight:700;font-size:calc(var(--lw)*.042);line-height:1.15}
+  .lhope .lbig{font-family:'Great Vibes',cursive;font-size:calc(var(--lw)*.078);line-height:1.1;color:#9a4a12;margin:.1em 0 .25em}
   .lcard.lA{aspect-ratio:auto;max-height:90vh;overflow-y:auto}
   .lA .lin{display:flex;gap:calc(var(--lw)*.03);padding:calc(var(--lw)*.03);align-items:stretch;background:linear-gradient(160deg,#fffaf0,#f3e8d0)}
   .limg{flex:0 0 38%;position:relative;min-height:calc(var(--lw)*.5);border:1px solid #b8860b;box-shadow:0 0 0 3px #f7ecd0,0 0 0 4px #b8860b;background:linear-gradient(150deg,#e9d6b0,#c9a86a);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -397,6 +397,50 @@
   .ltxt p{margin:0 0 .7em}
   .lsig{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:1.9em;color:#8c1a2a;line-height:1.1}
   @media (max-width:600px){.lA .lin{flex-direction:column}.limg{flex:none;height:30vh;min-height:0}.ltxt{font-size:15px}}
+
+  /* ===== cartas de recuerdos (enero–abril y diciembre 2025) ===== */
+  .lM .lin{display:flex;gap:calc(var(--lw)*.03);padding:calc(var(--lw)*.028);background:linear-gradient(160deg,#fffaf0,#f3e8d0)}
+  .lpics{flex:0 0 40%;min-width:0;display:flex;flex-direction:column;gap:calc(var(--lw)*.035);padding:4px}
+  .lp{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px}
+  .lpi{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #b8860b;box-shadow:0 0 0 3px #f7ecd0,0 0 0 4px #b8860b;background:linear-gradient(150deg,#e9d6b0,#c9a86a);display:flex;align-items:center;justify-content:center}
+  .lpi span{font-family:'Great Vibes',cursive;font-size:calc(var(--lw)*.05);color:#fff;text-align:center;padding:4px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .lpi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .lp small{display:block;text-align:center;font-style:italic;font-weight:700;color:#5a3d08;font-size:calc(var(--lw)*.03);line-height:1.1;padding-top:3px}
+  .lmt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#3b2a14;font-style:italic;font-weight:600;font-size:calc(var(--lw)*var(--k,.034));line-height:1.25}
+  .lmt .pp{color:#6b2fb3;font-weight:700}
+  .lmt .orn{color:#a8782a;font-style:normal;font-size:.7em;margin-bottom:.3em}
+  .lD .lin{flex-direction:column}
+  .lD .lmt{flex:0 0 auto;padding:0 2% calc(var(--lw)*.02)}
+  .lvid{flex:1;min-height:0;position:relative;overflow:hidden;background:#15151a;border:1px solid #b8860b;box-shadow:0 0 0 3px #f7ecd0,0 0 0 4px #b8860b;margin:4px;display:flex;align-items:center;justify-content:center}
+  .lvid span{font-family:'Great Vibes',cursive;color:#e9c87a;font-size:calc(var(--lw)*.06)}
+  .lvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
+  .lvid video.ok{opacity:1}
+  .lflip{--lw:min(98vw,780px,calc(76vh*1.333));width:var(--lw);aspect-ratio:4/3;perspective:1600px;cursor:pointer}
+  .lfi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.25,1)}
+  .lfi.flip{transform:rotateY(180deg)}
+  .lface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .lface .lcard{width:100%;height:100%}
+  .lback{transform:rotateY(180deg)}
+  .lhint2{position:fixed;left:0;right:0;bottom:7vh;text-align:center;color:#fff;font-style:italic;font-size:17px;opacity:.8;pointer-events:none;transition:opacity .5s;text-shadow:0 1px 6px #000}
+
+  /* ===== v3: imágenes verticales, texto centrado, tarjetas más grandes ===== */
+  .lpics{flex:0 0 var(--pw,57%);flex-direction:row;align-items:center;justify-content:center;padding:6px;gap:calc(var(--lw)*.035)}
+  .lp{flex:1 1 0;min-width:0;justify-content:center}
+  .lpi{flex:none;width:100%;aspect-ratio:3/4;min-height:0;cursor:zoom-in}
+  .lpi span{font-size:calc(var(--lw)*.04)}
+  .lp small{font-size:calc(var(--lw)*.028)}
+  .lmt{flex:1;min-width:0}
+  .lmi{width:100%;text-align:center}
+  .lM.l3 .lin{flex-direction:column}
+  .lM.l3 .lmt{order:-1;flex:0 0 auto;padding-bottom:calc(var(--lw)*.015)}
+  .lM.l3 .lpics{flex:1;min-height:0;width:100%}
+  .lM.l3 .lp{flex:0 0 29%}
+  .lD .lmt{flex:0 0 auto}
+  .lA .limg{align-self:center;aspect-ratio:3/4;min-height:0;cursor:zoom-in}
+  .ltxt,.ltxt p{text-align:center}
+  @media (max-width:600px){.lA .lin{flex-direction:row;align-items:center}.lA .limg{flex:0 0 40%;height:auto;width:auto;aspect-ratio:3/4}.lA .ltxt{font-size:calc(var(--lw)*.031);line-height:1.25}.lA .ltxt p{margin:0 0 .5em}}
+  .lbox{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.9);transition:opacity .4s;cursor:zoom-out}
+  .lbox img{max-width:94vw;max-height:90vh;object-fit:contain;border:3px solid #e9c87a;border-radius:3px;box-shadow:0 0 40px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -701,6 +745,7 @@
     <div class="chint" id="chint">Toca una foto para verla de cerca</div>
   </div>
 
+  <div class="lbox off" id="lbox" style="display:none"><img id="lboxi" alt=""></div>
   <canvas id="snow"></canvas>
   <div class="vignette"></div>
 </div>
@@ -711,11 +756,11 @@
   MÚSICA: coloca tu archivo de audio (instrumental de "Shot at the Night" de The Killers)
   en la misma carpeta que este index.html y llámalo: cancion.mp3
 -->
-<!-- Canciones: navidad.mp3 (inicio) · everybreath.mp3 (al abrir el regalo) · heaven.mp3 (museo de memorias) -->
+<!-- Canciones: navidad.mp3 (inicio) · everybreath.mp3 (al abrir el regalo) · clocks.mp3 (museo de memorias) -->
 <audio id="song0" src="navidad.mp3" loop preload="auto"></audio>
 <audio id="song" src="everybreath.mp3" loop preload="auto"></audio>
 <!-- Segunda canción (al abrir las memorias): cancion2.mp3 -->
-<audio id="song2" src="heaven.mp3" loop preload="auto"></audio>
+<audio id="song2" src="clocks.mp3" loop preload="auto"></audio>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -873,9 +918,8 @@ function sfx(n){if(song.muted)return;try{SFX[n]&&SFX[n]();}catch(e){}}
 /* ---------- 1) abrir el regalo ---------- */
 stage.addEventListener('click',()=>{
   if(opened)return;opened=true;sfx('whoosh');setTimeout(()=>sfx('chime'),400);
-  song.volume=0;song.play().catch(()=>{});
+  switchSong(song);
   song2.volume=0;song2.play().then(()=>{song2.pause();song2.currentTime=0;}).catch(()=>{});
-  setTimeout(()=>switchSong(song),2500);
   mute.style.display='block';
   stage.style.cursor='default';
   opentext.style.animation='none';opentext.style.transition='opacity .35s';opentext.style.opacity=0;setTimeout(()=>opentext.remove(),450);
@@ -939,11 +983,12 @@ floatEl.addEventListener('click',()=>{
 const song2=$('song2');
 function show(el,d){el.style.display=d||'';requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('off')));}
 function hide(el){el.classList.add('off');setTimeout(()=>{if(el.classList.contains('off'))el.style.display='none';},700);}
-function fadeTo(a,t,ms=1800){clearInterval(a._f);const st=.05,n=Math.max(1,Math.abs(t-a.volume)/st);
-  a._f=setInterval(()=>{const d=t-a.volume;if(Math.abs(d)<=st){a.volume=t;clearInterval(a._f);if(t===0)a.pause();}
-    else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*st));},Math.max(30,ms/n));}
+function fadeTo(a,t,ms=2500){clearInterval(a._f);const v0=a.volume,t0=performance.now();
+  a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,v0+(t-v0)*k));
+    if(k>=1){clearInterval(a._f);if(t===0)a.pause();}},40);}
 const song0=$('song0'),TRACKS=[song0,song,song2];
-function switchSong(to){TRACKS.forEach(a=>{if(a===to){if(a.paused){a.volume=0;a.play().catch(()=>{});}fadeTo(a,.75);}else if(!a.paused)fadeTo(a,0);});}
+const VOL=new Map([[song0,.3],[song,.32],[song2,.28]]);
+function switchSong(to,ms=2500){TRACKS.forEach(a=>{if(a===to){if(a.paused){a.volume=0;a.play().catch(()=>{});}fadeTo(a,VOL.get(a),ms);}else if(!a.paused)fadeTo(a,0,ms);});}
 
 /* ---------- pelaje del perrito ---------- */
 (function(){
@@ -988,7 +1033,9 @@ const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto',
 
 /* fotos: foto1.jpg ... foto12.jpg (también acepta jpeg, png, webp) */
 const EXT=['jpg','jpeg','png','webp'];
-function findPhoto(i,cb){let k=0;(function nx(){if(k>=EXT.length)return;const im=new Image(),s=`foto${i+1}.${EXT[k++]}`;im.onload=()=>cb(s);im.onerror=nx;im.src=s;})();}
+const EXT2=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+function findPhotoByName(name,cb){const c=[];[name,'foto'+name].forEach(n=>EXT2.forEach(e=>c.push(`${n}.${e}`)));let k=0;(function nx(){if(k>=c.length)return;const t=new Image(),s=c[k++];t.onload=()=>cb(s);t.onerror=nx;t.src=s;})();}
+function findPhoto(i,cb){findPhotoByName(String(i+1),cb);}
 
 /* ---------- mini museo de memorias ---------- */
 (function(){
@@ -1007,7 +1054,7 @@ function findPhoto(i,cb){let k=0;(function nx(){if(k>=EXT.length)return;const im
   const ORDER=[12,0,1,2,3,4,5,6,7,8,9,10,11],DECOR={4:'dna',8:'dog',12:'mono'};
   let o='<div class="mcrown"></div><div class="mwain"></div><div class="mfloor"></div><div class="msign"><div class="a">Museo de memorias</div><div class="b"></div><div class="c">COLECCIÓN PERMANENTE</div></div>';
   ORDER.forEach((k,p)=>{
-    if(k===12)o+=`<div class="mstat big" data-k="12">${SV.dic}</div>`;
+    if(k===12)o+=`<div class="mstat big" data-k="12"><div class="mpress">Presiona aquí</div>${SV.dic}</div>`;
     else o+=`<div class="mst" data-k="${k}"><div class="mcone"></div><div class="mlamp"></div><div class="mframe fr${k}"><div class="cmat"><div class="cphoto"><span>Tu foto aquí</span><img id="mimg${k}" alt="" style="display:none"></div></div></div><div class="mplaque">${MONTHS[k].toUpperCase()}</div></div>`;
     if(DECOR[p])o+=`<div class="mstat" data-c="${DECOR[p]}"><div class="mpress">Presiona aquí</div>${SV[DECOR[p]]}</div>`;
   });
@@ -1019,7 +1066,7 @@ function findPhoto(i,cb){let k=0;(function nx(){if(k>=EXT.length)return;const im
   addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>5){dragged=true;$('mhint').style.opacity=0;}hall.scrollLeft=s0-d;});
   addEventListener('pointerup',()=>{x0=null;setTimeout(()=>dragged=false,0);});
   hall.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){hall.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
-  $('mtrack').addEventListener('click',e=>{if(dragged)return;const c=e.target.closest('[data-c]');if(c){sfx('tap');openLetter(c.dataset.c);return;}const s=e.target.closest('[data-k]');if(s){sfx('tap');openCarousel(+s.dataset.k,true);}});
+  $('mtrack').addEventListener('click',e=>{if(dragged)return;const c=e.target.closest('[data-c]');if(c){sfx('tap');openLetter(c.dataset.c);return;}const s=e.target.closest('[data-k]');if(s){sfx('tap');const kk=+s.dataset.k;if(LETK[kk])openLetter(LETK[kk]);else openCarousel(kk,true);}});
 })();
 
 /* ---------- carrusel de memorias ---------- */
@@ -1054,7 +1101,7 @@ const N=13;let cur=0,swiped=false,zoomed=false,auto,single=false;const frames=[]
       if(swiped){swiped=false;return;}
       if(i!==cur){sfx('swipe');cur=i;zoomed=false;layout();startAuto();return;}
       if(!zoomed){sfx('zoomIn');zoomed=true;layout();return;}
-      const inn=f.querySelector('.cinner');inn.classList.toggle('flip');sfx('flip');
+      if(LETK[i]){openLetter(LETK[i]);return;}const inn=f.querySelector('.cinner');inn.classList.toggle('flip');sfx('flip');
       if(inn.classList.contains('flip'))for(let k=0;k<8;k++)setTimeout(()=>particle(innerWidth/2+Math.random()*160-80,innerHeight*.5+Math.random()*60,k%2?'heart':'spark'),k*90);
     });
     st.appendChild(f);frames.push(f);
@@ -1089,11 +1136,11 @@ $('btnTree').addEventListener('click',()=>{sfx('whoosh');setTimeout(()=>sfx('cas
 $('btnBack').addEventListener('click',()=>sfx('tap'));
 $('btnTreeBack').addEventListener('click',()=>sfx('whoosh'));
 $('cclose').addEventListener('click',()=>sfx('whoosh'));
-/* ---------- música: navidad al inicio, everybreath al abrir el regalo, heaven en el árbol ---------- */
+/* ---------- música: navidad al inicio, everybreath al abrir el regalo, clocks en el museo ---------- */
 $('btnTree').addEventListener('click',()=>switchSong(song2));
 $('btnTreeBack').addEventListener('click',()=>switchSong(song));
-song0.volume=.6;song0.play().catch(()=>{});
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(song0.paused&&!opened){song0.volume=0;song0.play().catch(()=>{});fadeTo(song0,.6,2500);}},{once:true}));
+song0.volume=0;song0.play().then(()=>fadeTo(song0,VOL.get(song0),2500)).catch(()=>{});
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(song0.paused&&!opened){song0.volume=0;song0.play().catch(()=>{});fadeTo(song0,VOL.get(song0),2500);}},{once:true}));
 
 /* ---------- cartas horizontales de las estatuas ---------- */
 const hxl=(x,y0,y1,a,c1,c2,c3)=>{let p='',q='',r='';for(let y=y0;y<=y1;y+=1.5){const s=Math.sin(y/6)*a;p+=(y==y0?'M':'L')+(x+s).toFixed(1)+' '+y;q+=(y==y0?'M':'L')+(x-s).toFixed(1)+' '+y;}
@@ -1119,20 +1166,54 @@ const LET={
     ${sprout(12,99,26)}${sprout(24,99,15)}${sprout(129,99,26)}${sprout(117,99,15)}
     <path d="M30 14 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2Z M112 12 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2Z" fill="#f0b830" opacity=".8"/></svg>
     <div class="ltext"><div class="lt1">Sí, también vamos a tener</div><div class="lbig">una salchicha 🐕</div><div class="lt1">y bueno……</div><div class="lbig">una vaca también 🐄</div></div></div></div>`,
-  mono:()=>`<div class="lcard lA pal0"><div class="lin"><div class="limg"><span>Tu imagen aquí</span><img alt="" style="display:none"></div>
+  mono:()=>`<div class="lcard lA pal0"><div class="lin"><div class="limg"><span>Imagen AA</span><img data-n="AA" alt="" style="display:none"></div>
     <div class="ltxt"><p>No sé qué vaya a pasar en el futuro, y a veces me aterra mucho el hecho de pensar en perderte.</p>
     <p>Pero a Dios le pido fuerzas y guía para poder ser el hombre que te mereces, y para poder soñar y trabajar por un futuro a tu lado.</p>
     <p>Sé que estamos a dos mesitos de cumplir nuestro primer aniversario. Pero créeme que todo comenzó gracias a este día hace un año, el día en que tus ojos tocaron mi alma.</p>
-    <div class="lsig">Te amo para siempre ❤️</div></div></div></div>`
+    <div class="lsig">Te amo para siempre ❤️</div></div></div></div>`,
+  dic:()=>`<div class="lcard lM lD pal0"><div class="lin"><div class="lmt" style="--k:.05"><div class="lmi"><div class="orn">✦</div>¿Quién diría que todo iba a comenzar con una entrevista Day Day?</div></div>${VID('1.0')}</div></div>`,
+  ene:()=>MCARD('pal0',PIC('1')+PIC('1.1'),'<div class="orn">✦</div>Éramos solo dos extraños que estuvieron destinados a conocerse.',.05),
+  feb:()=>MCARD('pal1',PIC('2')+PIC('2.2'),'El día en que pude hacerlo oficial y te convertiste en mi novia. <span class="pp">Me preguntaste: ¿no crees que estamos yendo muy rápido?</span> Y yo te respondí: hay gente que lo intenta tanto y no lo logra, y otras personas que conectan con una mirada. Eso me pasó a mí.',.031,'--pw:50%'),
+  mar:()=>MCARD('pal2',PIC('3')+PIC('3.1'),'<div class="orn">✦</div>Y nuestra historia comenzó, y pues empezaron las aventuras y las risas.',.046),
+  abr:()=>`<div class="lflip"><div class="lfi"><div class="lface">${MCARD('pal3',PIC('4.1','','El último día juntos')+PIC('4','El último día juntos'),'Ahí comenzó lo más duro para mí, porque tuve que alejarme de ti por unos meses, y no sabía qué podía pasar… Y no, no me refiero a la cirugía, me refiero a nosotros.',.036,'--pw:52%')}</div><div class="lface lback">${MCARD('pal3',PIC('4.2')+PIC('4.3'),'Pero aun así, mi amor, decidiste quedarte, y me acompañaste en esos días en los que ya no quería saber nada del mundo, porque pude descansar en ti.',.038,'--pw:52%')}</div></div></div><div class="lhint2">Toca la carta para voltearla</div>`,
+  may:()=>MCARD('pal0',PIC('5')+PIC('5.1'),'Después de mucho, pude volver a verte y fue como la primera vez, el volver a mirar tus hermosos ojos, y el volver a sentir un abrazo tuyo…',.04),
+  jun:()=>MCARD('pal1',PIC('6')+PIC('6.1'),'Y ahí estuviste a mi lado, cuando aún estaba un poco débil y cuando ya por fin empecé a volver a ser fuerte, nunca perdiste esas ganas de estar conmigo y fue lo más lindo que alguien haya podido hacer por mí…',.033,'--pw:50%'),
+  jul:()=>MCARD('pal2',PIC('7','','Y como siempre mi guapa muriéndose por un besito mío')+PIC('7.1','Y como siempre mi guapa muriéndose por un besito mío'),'Ya por fin pudimos tener nuestras aventuras otra vez, y pues sí, ese día en el cerro, inolvidable…',.04,'--pw:58%'),
+  ago:()=>MCARD('pal3',PIC('8')+PIC('8.1')+PIC('8.2'),'Cada día que pasaba yo no paraba de enamorarme más de ti y cada día más, más conectábamos y más aventuras teníamos.',.04,'','l3'),
+  sep:()=>MCARD('pal0',PIC('9')+PIC('9.1'),'Mi primer cumpleaños a su lado, y no deseaba nada más que poder pasar todos mis cumpleaños a su lado, mi amor…',.043),
+  oct:()=>MCARD('pal1',PIC('10')+PIC('10.1'),'Ahora ya no éramos extraños, éramos dos niños que se aman muchísimo, y que siempre están ahí el uno para el otro.',.042),
+  nov:()=>MCARD('pal2',PIC('11')+PIC('11.1'),'El tiempo vuela y vuela, pero no lo siento, porque ahora te tengo a ti, una hermosa mujer que hace que cada segundo valga la pena por completo.',.036,'--pw:50%'),
+  dic26:()=>MCARD('pal3',PIC('12'),'Y hoy es primero de diciembre, en serio que voló el tiempo…. Y pues sí, solo tenemos esa foto, porque todavía nos quedan tantas cosas por vivir, el 2027, el 2028, y espero que toda la vida….',.038,'--pw:40%')
 };
+const LETK={0:'ene',1:'feb',2:'mar',3:'abr',4:'may',5:'jun',6:'jul',7:'ago',8:'sep',9:'oct',10:'nov',11:'dic26',12:'dic'};
+const PIC=(n,cap,sp)=>`<div class="lp"><div class="lpi"><span>Imagen ${n}</span><img data-n="${n}" alt="" style="display:none"></div>${cap?`<small>${cap}</small>`:(sp?`<small style="visibility:hidden">${sp}</small>`:'')}</div>`;
+const VID=n=>`<div class="lvid"><span>Tu video aquí</span><video controls playsinline preload="metadata"><source src="${n}.mp4#t=0.1" type="video/mp4"><source src="${n}.webm" type="video/webm"><source src="${n}.mov" type="video/quicktime"></video></div>`;
+const MCARD=(pal,pics,txt,k,sty,cls)=>`<div class="lcard lM ${cls||''} ${pal}"><div class="lin"><div class="lpics" style="${sty||''}">${pics}</div><div class="lmt" style="--k:${k}"><div class="lmi">${txt}</div></div></div></div>`;
 function findByName(name,cb){let k=0;(function nx(){if(k>=EXT.length)return;const im=new Image(),s=`${name}.${EXT[k++]}`;im.onload=()=>cb(s);im.onerror=nx;im.src=s;})();}
 function openLetter(t){
-  $('lwrap').innerHTML=LET[t]();
-  if(t==='mono')findByName('fotoA',src=>{const im=document.querySelector('.limg img');if(im){im.src=src;im.style.display='block';}});
-  show($('letter'),'flex');sfx('chime');
+  $('lwrap').innerHTML=LET[t]();setupLetter();
+  
+  show($('letter'),'flex');sfx('chime');requestAnimationFrame(()=>requestAnimationFrame(fitLetter));setTimeout(fitLetter,300);
 }
-function closeLetter(){hide($('letter'));sfx('zoomOut');}
+function fitLetter(){document.querySelectorAll('#lwrap .lmt').forEach(t=>{const w=t.firstElementChild;if(!w)return;if(!t.dataset.k0)t.dataset.k0=parseFloat(t.style.getPropertyValue('--k'))||.034;let k=+t.dataset.k0;t.style.setProperty('--k',k);let n=0;while(w.offsetHeight>t.clientHeight+1&&n<40){k*=.96;t.style.setProperty('--k',k.toFixed(4));n++;}});}
+addEventListener('resize',()=>{if($('letter').style.display!=='none')fitLetter();});
+function setupLetter(){
+  const w=$('lwrap');
+  w.querySelectorAll('img[data-n]').forEach(im=>findPhotoByName(im.dataset.n,src=>{im.src=src;im.style.display='block';}));
+  w.querySelectorAll('.lvid video').forEach(v=>{
+    v.addEventListener('loadeddata',()=>{v.classList.add('ok');const sp=v.parentNode.querySelector('span');if(sp)sp.style.display='none';});
+    v.addEventListener('play',()=>fadeTo(song2,.05,700));
+    ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(!song2.paused)fadeTo(song2,VOL.get(song2),1200);}));
+  });
+}
+function closeLetter(){
+  const v=$('lwrap').querySelector('video');if(v)v.pause();
+  hide($('letter'));sfx('zoomOut');
+  setTimeout(()=>{if($('letter').classList.contains('off'))$('lwrap').innerHTML='';},800);
+}
+$('lwrap').addEventListener('click',e=>{const im=e.target.closest('.lpi img,.limg img');if(im&&im.style.display!=='none'&&im.src){$('lboxi').src=im.src;show($('lbox'),'flex');sfx('zoomIn');return;}const f=e.target.closest('.lflip');if(!f||e.target.closest('video'))return;f.querySelector('.lfi').classList.toggle('flip');sfx('flip');const h=$('lwrap').querySelector('.lhint2');if(h)h.style.opacity=0;});
 $('lclose').addEventListener('click',closeLetter);
+$('lbox').addEventListener('click',()=>{hide($('lbox'));sfx('zoomOut');});
 $('letter').addEventListener('click',e=>{if(!e.target.closest('.lcard')&&!e.target.closest('button'))closeLetter();});
 </script>
 </body>
