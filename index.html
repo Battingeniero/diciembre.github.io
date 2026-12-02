@@ -1071,7 +1071,7 @@ const EXT2=['jpeg','jpg','png','JPEG','JPG'];
 const DIRS=['imagenes/','','Imagenes/','imágenes/','images/'];
 let IMGDIR=null;
 function findPhotoByName(name,cb,alts){
-  const names=[name].concat(alts||[]),dirs=IMGDIR===null?DIRS:[IMGDIR].concat(DIRS.filter(d=>d!==IMGDIR)),c=[];
+  const names=[name].concat(alts||[]).reduce((r,x)=>r.concat(x.indexOf('.')>-1?[x.replace(/\./g,'_'),x]:[x]),[]),dirs=IMGDIR===null?DIRS:[IMGDIR].concat(DIRS.filter(d=>d!==IMGDIR)),c=[];
   names.forEach(n=>dirs.forEach(d=>EXT2.forEach(e=>c.push([d,`${d}${n}.${e}`]))));
   let k=0;(function nx(){if(k>=c.length)return;const [d,u]=c[k++],t=new Image();t.onload=()=>{IMGDIR=d;cb(u);};t.onerror=nx;t.src=u;})();
 }
@@ -1228,7 +1228,7 @@ const LET={
 };
 const LETK={0:'ene',1:'feb',2:'mar',3:'abr',4:'may',5:'jun',6:'jul',7:'ago',8:'sep',9:'oct',10:'nov',11:'dic26',12:'dic'};
 const PIC=(n,cap,sp)=>`<div class="lp"><div class="lpi"><span>Imagen ${n}</span><img data-n="${n}" alt="" style="display:none"></div>${cap?`<small>${cap}</small>`:(sp?`<small style="visibility:hidden">${sp}</small>`:'')}</div>`;
-const VSRC=n=>DIRS.map(d=>`<source src="${d}${n}.mp4#t=0.1" type="video/mp4">`).join('')+DIRS.map(d=>`<source src="${d}${n}.webm" type="video/webm">`).join('');
+const VSRC=n=>{const ns=[n.replace(/\./g,'_'),n];return ns.map(m=>DIRS.map(d=>`<source src="${d}${m}.mp4#t=0.1" type="video/mp4">`).join('')).join('')+ns.map(m=>DIRS.map(d=>`<source src="${d}${m}.webm" type="video/webm">`).join('')).join('');};
 const VID=n=>`<div class="lvid"><span>Tu video aquí</span><video controls playsinline preload="metadata">${VSRC(n)}</video></div>`;
 const PICV=n=>`<div class="lp"><div class="lpi"><span>Video ${n}</span><img data-n="${n}" alt="" style="display:none"><video controls playsinline preload="metadata">${VSRC(n)}</video></div></div>`;
 const MCARD=(pal,pics,txt,k,sty,cls)=>`<div class="lcard lM ${cls||''} ${pal}"><div class="lin"><div class="lpics" style="${sty||''}">${pics}</div><div class="lmt" style="--k:${k}"><div class="lmi">${txt}</div></div></div></div>`;
