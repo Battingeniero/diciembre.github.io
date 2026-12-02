@@ -758,9 +758,9 @@
 -->
 <!-- Canciones: navidad.mp3 (inicio) · everybreath.mp3 (al abrir el regalo) · clocks.mp3 (museo de memorias) -->
 <audio id="song0" src="navidad.mp3" loop preload="auto"></audio>
-<audio id="song" src="everybreath.mp3" loop preload="auto"></audio>
+<audio id="song" loop preload="auto"><source src="everybreath.mp3" type="audio/mpeg"><source src="Everybreath.mp3" type="audio/mpeg"><source src="The_Police_-_Every_Breath_You_Take__Lyrics_.mp3" type="audio/mpeg"></audio>
 <!-- Segunda canción (al abrir las memorias): cancion2.mp3 -->
-<audio id="song2" src="clocks.mp3" loop preload="auto"></audio>
+<audio id="song2" loop preload="auto"><source src="clocks.mp3" type="audio/mpeg"><source src="Clocks.mp3" type="audio/mpeg"><source src="CLOCKS.mp3" type="audio/mpeg"></audio>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -919,7 +919,7 @@ function sfx(n){if(song.muted)return;try{SFX[n]&&SFX[n]();}catch(e){}}
 stage.addEventListener('click',()=>{
   if(opened)return;opened=true;sfx('whoosh');setTimeout(()=>sfx('chime'),400);
   switchSong(song);
-  song2.volume=0;song2.play().then(()=>{song2.pause();song2.currentTime=0;}).catch(()=>{});
+  
   mute.style.display='block';
   stage.style.cursor='default';
   opentext.style.animation='none';opentext.style.transition='opacity .35s';opentext.style.opacity=0;setTimeout(()=>opentext.remove(),450);
@@ -1033,7 +1033,7 @@ const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto',
 
 /* fotos: foto1.jpg ... foto12.jpg (también acepta jpeg, png, webp) */
 const EXT=['jpg','jpeg','png','webp'];
-const EXT2=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+const EXT2=['jpeg','jpg','JPEG','JPG','png','PNG','webp'];
 function findPhotoByName(name,cb){const c=[];[name,'foto'+name].forEach(n=>EXT2.forEach(e=>c.push(`${n}.${e}`)));let k=0;(function nx(){if(k>=c.length)return;const t=new Image(),s=c[k++];t.onload=()=>cb(s);t.onerror=nx;t.src=s;})();}
 function findPhoto(i,cb){findPhotoByName(String(i+1),cb);}
 
@@ -1138,6 +1138,7 @@ $('btnTreeBack').addEventListener('click',()=>sfx('whoosh'));
 $('cclose').addEventListener('click',()=>sfx('whoosh'));
 /* ---------- música: navidad al inicio, everybreath al abrir el regalo, clocks en el museo ---------- */
 $('btnTree').addEventListener('click',()=>switchSong(song2));
+$('museum').addEventListener('pointerdown',()=>{if(song2.paused&&$('museum').style.display!=='none')switchSong(song2);},{passive:true});
 $('btnTreeBack').addEventListener('click',()=>switchSong(song));
 song0.volume=0;song0.play().then(()=>fadeTo(song0,VOL.get(song0),2500)).catch(()=>{});
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(song0.paused&&!opened){song0.volume=0;song0.play().catch(()=>{});fadeTo(song0,VOL.get(song0),2500);}},{once:true}));
